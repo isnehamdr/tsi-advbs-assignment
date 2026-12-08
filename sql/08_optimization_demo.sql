@@ -138,6 +138,14 @@ GO
 
 
 /* ======================== MEMBER 2 : IX_FLIGHT_dest_duration ======================== */
+/* Member 2 (Nabina77) - Optimization strategy
+   Purpose : speed up S2-Q1 (flights to a city code, shortest duration first).
+   Index   : IX_FLIGHT_dest_duration on FLIGHT (dest_airport, duration_min).
+   Why     : dest_airport is the filter and duration_min is the sort order, so SQL
+             Server can seek to the destination instead of scanning all of FLIGHT.
+   Test    : run BEFORE (index dropped) then AFTER (index created) on a copy of the DB.
+   Results : BEFORE logical reads = ____ , AFTER logical reads = ____  (fill after testing)
+*/
 -- BEFORE: index removed
 DROP INDEX IF EXISTS IX_FLIGHT_dest_duration ON dbo.FLIGHT;
 GO
