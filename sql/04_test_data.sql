@@ -434,3 +434,16 @@ SELECT (SELECT COUNT(*) FROM dbo.FLIGHT) AS flights, (SELECT COUNT(*) FROM dbo.P
        (SELECT COUNT(*) FROM dbo.BOOKING) AS bookings, (SELECT COUNT(*) FROM dbo.RESERVATION) AS reservations,
        (SELECT COUNT(*) FROM dbo.CANCELLATION) AS cancellations, (SELECT COUNT(*) FROM dbo.CREDIT_ACCOUNT) AS credits;
 GO
+
+
+INSERT INTO dbo.PASSENGER (first_name, last_name, dob, passport_no, email)
+VALUES ('Hari', 'Shrestha', '1990-08-15', 'NP1000099', 'hari.shrestha@example.com');
+
+
+SELECT * FROM dbo.PASSENGER WHERE passport_no = 'NP1000099';
+
+
+
+
+INSERT INTO dbo.FLIGHT (flight_no, airline_code, aircraft_code, source_airport, dest_airport, departure_time, arrival_time, duration_min)
+VALUES ('TEST99', 'SQ', 'SQ-001', 'SIN', 'SIN', '2025-08-01 10:00', '2025-08-01 12:00', 120);
